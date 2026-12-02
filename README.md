@@ -4,7 +4,7 @@
 
 **Ten solitaire games in one app: eight classics and two originals.** Every deal is guaranteed winnable, every game has three difficulty levels, and an interactive tutorial plus a solver-backed hint system help new players.
 
-### ▶ [Play on CrazyGames](PLAY_LINK)
+### ▶ [Play on Y8](https://www.y8.com/games/solitaire_den)
 
 Desktop and mobile, mouse and touch. Solo project: game design, code, visual design and release.
 
@@ -37,3 +37,17 @@ Desktop and mobile, mouse and touch. Solo project: game design, code, visual des
 | <img src="media/menu.png" alt="Menu"> | <img src="media/klondike.png" alt="Klondike"> |
 | <img src="media/spider.png" alt="Spider"> | <img src="media/freecell.png" alt="FreeCell"> |
 | <img src="media/pyramid.png" alt="Pyramid"> | <img src="media/tripeaks.png" alt="TriPeaks"> |
+
+## Under the hood
+
+- **Phaser 3 and TypeScript**, with a pure TypeScript game model (no engine code) shared by the UI, the tests and the build scripts
+- **One rules class per game**: dealing, legal moves, layout, difficulty, tutorial and theme each live in one file per variant
+- **A generic solver**: depth-first and best-first search with a transposition table. It verifies that every shipped deal is winnable, and the unit tests replay every deal.
+- **Hint AI**: a cache of winning lines, a live search and dead-end detection, so hints never lead into a loss
+- **Undo** grouped with automatic moves, tap-to-move with smart destination choice, and cards that can't be played greyed out
+- **Portal integration**: web portal SDKs (CrazyGames, Playgama, Y8), plus privacy-conscious gameplay telemetry (no player IDs or deal seeds) used to find where players got stuck
+- **Performance**: per-frame work cut for smooth play in fullscreen on phones
+
+## Contact
+
+Made by **Hakan Mehmed**. Questions or job offers: reach out through my [GitHub profile](https://github.com/hakanihat).
